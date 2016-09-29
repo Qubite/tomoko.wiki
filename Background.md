@@ -6,22 +6,22 @@ Here you can find a bit of information about the problems Tomoko tries to solve 
 
 At first you have a simple REST API. There are just a few entities with a relatively small number of properties. For each entity there is a GET endpoint and a POST one that look like this:
 
-GET		/api/tickets
-GET		/api/tickets/2
-POST	/api/tickets
+* GET	/api/tickets
+* GET	/api/tickets/2
+* POST	/api/tickets
 
 Then you want to update these entities. If there just a single mutable property then you have to add a PUT endpoint.
 
-PUT 	/api/tickets/2/title
+* PUT 	/api/tickets/2/title
 
 So far so good. But what happens if there is a lot of properties and they do not have to be updated all at once? Should we implement more PUT endpoints?
 
-PUT 	/api/tickets/2/title
-PUT 	/api/tickets/2/description
-PUT 	/api/tickets/2/state
-PUT 	/api/tickets/2/reporter
-PUT 	/api/tickets/2/assigned
-PUT 	/api/tickets/2/comments/1/message
+* PUT 	/api/tickets/2/title
+* PUT 	/api/tickets/2/description
+* PUT 	/api/tickets/2/state
+* PUT 	/api/tickets/2/reporter
+* PUT 	/api/tickets/2/assigned
+* PUT 	/api/tickets/2/comments/1/message
 
 This is an example of just one entity. In case of a real application it will quickly become a mess. A single PUT for the whole ticket won't do as you would have to transfer all properties of the ticket, not only the ones that were changed.
 
@@ -88,22 +88,22 @@ give exactly the same result. So it seems that the real final path is the concat
 
 What before had to be implemented using multiple endpoints
 
-PUT 	/api/tickets/2/title
-PUT 	/api/tickets/2/description
-PUT 	/api/tickets/2/state
-PUT 	/api/tickets/2/reporter
-PUT 	/api/tickets/2/assigned
-PUT 	/api/tickets/2/comments/1/message
+* PUT 	/api/tickets/2/title
+* PUT 	/api/tickets/2/description
+* PUT 	/api/tickets/2/state
+* PUT 	/api/tickets/2/reporter
+* PUT 	/api/tickets/2/assigned
+* PUT 	/api/tickets/2/comments/1/message
 
 will now be processed by a single one.
 
 PATCH	/api/tickets/2
 
-/tickets/(ticketId)/title 							public void setTitle(long ticketId, String title);
-/tickets/(ticketId)/description						public void setDescription(long ticketId, String description);
-/tickets/(ticketId)/state							public void setState(long ticketId, String stateName);
-/tickets/(ticketId)/reporter						public void setReporter(long ticketId, String username);
-/tickets/(ticketId)/assigned						public void setAssignedTo(long ticketId, AssignedToDto assignedToDto);
-/tickets/(ticketId)/comments/(commentId)/message	public void setMessage(long ticketId, long commentId, String message);
+* /tickets/(ticketId)/title -> public void setTitle(long ticketId, String title);
+* /tickets/(ticketId)/description -> public void setDescription(long ticketId, String description);
+* /tickets/(ticketId)/state -> public void setState(long ticketId, String stateName);
+* /tickets/(ticketId)/reporter -> public void setReporter(long ticketId, String username);
+* /tickets/(ticketId)/assigned -> public void setAssignedTo(long ticketId, AssignedToDto assignedToDto);
+* /tickets/(ticketId)/comments/(commentId)/message -> public void setMessage(long ticketId, long commentId, String message);
 
 And it all can be done using a single remote call and a single transaction.

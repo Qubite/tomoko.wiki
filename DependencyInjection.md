@@ -1,5 +1,3 @@
-# Dependency injection
-
 Tomoko does not depend on any DI container. However it is quite easy to make Tomoko objects injectable. Examples below will show how to achieve this in Guice assuming there is a single patcher.
 
 ```java

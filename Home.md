@@ -1,5 +1,3 @@
-# User guide
-
 * [Quickstart](Quickstart)
 * [Why Tomoko exists](Background)
 * [Tomoko DSL](TreeSpecificationDSL)

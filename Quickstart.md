@@ -1,5 +1,3 @@
-# Quickstart
-
 First add this dependency to your pom.xml. In case you are using Gson then tomoko-gson artifact is the way to go.
 
 ```xml

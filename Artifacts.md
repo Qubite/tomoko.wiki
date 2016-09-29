@@ -1,5 +1,3 @@
-# Artifacts
-
 All artifacts related to Tomoko library can be found in io.qubite.tomoko group.
 
 ## tomoko
